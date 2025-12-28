@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT MCQ Exam System - GEN001</title>
+    <style>
+        /* ==================== GLOBAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ==================== CONTAINER ==================== */
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* ==================== PROGRESS BAR ==================== */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* ==================== QUESTION SECTION ==================== */
+        .question-section {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        /* ==================== OPTIONS ==================== */
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 18px 24px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            background: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* ==================== FEEDBACK ==================== */
+        .feedback {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 32px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ==================== SCREENS ==================== */
+        .batch-complete,
+        .final-results,
+        .welcome-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .batch-complete h2,
+        .final-results h2,
+        .welcome-screen h2 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #333;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .trophy {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            color: #555;
+            line-height: 2;
+        }
+
+        /* ==================== UTILITY ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ==================== HEADER ==================== -->
+        <div class="header">
+            <h1>🎓 ICT MCQ Exam System</h1>
+            <p>GEN001 - Introduction to Information and Communication Technology</p>
+        </div>
+
+        <!-- ==================== WELCOME SCREEN ==================== -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <h2>Welcome to the ICT Exam!</h2>
+            <div class="instructions">
+                <h3>📋 Instructions:</h3>
+                <ul>
+                    <li>✅ The exam contains 653 multiple-choice questions</li>
+                    <li>✅ Questions are presented in batches of 20</li>
+                    <li>✅ Select your answer for each question</li>
+                    <li>✅ Immediate feedback: Green = Correct, Red = Incorrect</li>
+                    <li>✅ After each batch, you can continue, review mistakes, or retake</li>
+                    <li>✅ Take your time and good luck! 🍀</li>
+                </ul>
+            </div>
+            <button class="btn-primary" onclick="startExam()">🚀 Start Exam</button>
+        </div>
+
+        <!-- ==================== PROGRESS BAR ==================== -->
+        <div id="progressContainer" class="progress-container hidden">
+            <div class="progress-info">
+                <span>Progress: <span id="currentQuestionNum">0</span> / <span id="totalInBatch">20</span></span>
+                <span>Batch: <span id="currentBatch">1</span> / <span id="totalBatches">33</span></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <!-- ==================== QUESTION SECTION ==================== -->
+        <div id="questionSection" class="question-section hidden">
+            <div class="question-number" id="questionNumber">Question 1 of 20</div>
+            <div class="question-text" id="questionText"></div>
+            
+            <div class="options" id="optionsContainer"></div>
+            
+            <div id="feedback" class="feedback hidden"></div>
+            
+            <div class="button-container">
+                <button id="nextBtn" class="btn-primary" onclick="nextQuestion()" disabled>Next Question →</button>
+            </div>
+        </div>
+
+        <!-- ==================== BATCH COMPLETE SCREEN ==================== -->
+        <div id="batchCompleteScreen" class="batch-complete hidden">
+            <h2>🎉 Batch Complete!</h2>
+            <div class="score-display" id="batchScore">0/20</div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Correct</div>
+                    <div class="stat-value" style="color: #28a745;" id="correctCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Incorrect</div>
+                    <div class="stat-value" style="color: #dc3545;" id="incorrectCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value" style="color: #667eea;" id="accuracyPercent">0%</div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button class="btn-primary" onclick="nextBatch()" id="nextBatchBtn">Continue to Next Batch →</button>
+                <button class="btn-secondary" onclick="reviewIncorrect()" id="reviewBtn">📝 Review Incorrect</button>
+                <button class="btn-success" onclick="retakeBatch()">🔄 Retake This Batch</button>
+            </div>
+        </div>
+
+        <!-- ==================== FINAL RESULTS SCREEN ==================== -->
+        <div id="finalResultsScreen" class="final-results hidden">
+            <h2>🏆 Exam Complete!</h2>
+            <div class="trophy">🎓</div>
+            <div class="score-display" id="finalScore">0/653</div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Questions</div>
+                    <div class="stat-value" id="totalQuestions">653</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Correct Answers</div>
+                    <div class="stat-value" style="color: #28a745;" id="finalCorrect">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Final Score</div>
+                    <div class="stat-value" style="color: #667eea;" id="finalAccuracy">0%</div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button class="btn-primary" onclick="restartExam()">🔄 Restart Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT FILES ==================== -->
+    <!-- Load questions database first -->
+    <script src="exam_questions.js"></script>
+    <!-- Then load application logic -->
+    <script src="exam_app.js"></script>
+</body>
+</html>
